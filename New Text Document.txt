@@ -1,0 +1,283 @@
+<div class="app-shell">
+
+  <header class="hero">
+    <div class="hero-overlay">
+      <div class="university-badge">UNIVERSITY OF INNSBRUCK</div>
+
+      <h1>Course Interest Matcher</h1>
+
+      <p>
+        Explore study programmes and discover how well your interests
+        and previous academic background align with a programme.
+      </p>
+
+      <div class="hero-stats">
+        <div>
+          <strong id="programmeCount">0</strong>
+          <span>Programmes</span>
+        </div>
+
+        <div>
+          <strong>5</strong>
+          <span>Interest Areas</span>
+        </div>
+
+        <div>
+          <strong>1–5</strong>
+          <span>Rating Scale</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- STEP 1 -->
+    <section class="card active" id="step1">
+
+      <div class="step-label">STEP 01</div>
+
+      <h2>Choose your study level</h2>
+
+      <p class="subtitle">
+        Select whether you are interested in a Bachelor's or Master's
+        programme.
+      </p>
+
+      <div class="level-grid">
+
+        <button class="level-card bachelor-card"
+                onclick="selectLevel('Bachelor')">
+
+          <div class="level-icon">🎓</div>
+
+          <div>
+            <h3>Bachelor's</h3>
+            <p>Undergraduate programmes</p>
+          </div>
+
+          <span class="arrow">→</span>
+
+        </button>
+
+        <button class="level-card master-card"
+                onclick="selectLevel('Master')">
+
+          <div class="level-icon">🎓</div>
+
+          <div>
+            <h3>Master's</h3>
+            <p>Postgraduate programmes</p>
+          </div>
+
+          <span class="arrow">→</span>
+
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- STEP 2 -->
+    <section class="card hidden" id="step2">
+
+      <div class="step-label">STEP 02</div>
+
+      <div class="section-top">
+
+        <div>
+          <h2 id="levelTitle">Programmes</h2>
+
+          <p class="subtitle">
+            Select a programme to continue.
+          </p>
+        </div>
+
+        <button class="back-btn" onclick="goToStep(1)">
+          ← Back
+        </button>
+
+      </div>
+
+      <div class="search-box">
+        <span>🔎</span>
+        <input
+          type="text"
+          id="courseSearch"
+          placeholder="Search programme..."
+          oninput="filterCourses()"
+        >
+      </div>
+
+      <div class="course-count">
+        Showing <strong id="visibleCount">0</strong> programmes
+      </div>
+
+      <div class="course-grid" id="courseGrid"></div>
+
+    </section>
+
+
+    <!-- STEP 3 -->
+    <section class="card hidden" id="step3">
+
+      <div class="step-label">STEP 03</div>
+
+      <div class="section-top">
+
+        <div>
+          <h2 id="selectedCourseTitle">Programme</h2>
+
+          <p class="subtitle">
+            Rate your interest in the main study areas.
+          </p>
+        </div>
+
+        <button class="back-btn" onclick="goToStep(2)">
+          ← Back
+        </button>
+
+      </div>
+
+      <div class="programme-info">
+
+        <div>
+          <span>Study level</span>
+          <strong id="selectedLevelText"></strong>
+        </div>
+
+        <div>
+          <span>Interest areas</span>
+          <strong>5</strong>
+        </div>
+
+      </div>
+
+      <div id="interestContainer"></div>
+
+      <button class="primary-btn" onclick="submitInterests()">
+        Continue →
+      </button>
+
+    </section>
+
+
+    <!-- STEP 4 -->
+    <section class="card hidden" id="step4">
+
+      <div class="step-label">STEP 04</div>
+
+      <h2>Previous academic background</h2>
+
+      <p class="subtitle">
+        Tell us what you have studied previously.
+      </p>
+
+      <div class="form-group">
+
+        <label>Previous degree / programme</label>
+
+        <input
+          id="previousStudy"
+          type="text"
+          placeholder="Example: BCA, Computer Science, Biology..."
+        >
+
+      </div>
+
+      <div class="form-group">
+
+        <label>Optional: subjects you studied</label>
+
+        <textarea
+          id="previousSubjects"
+          placeholder="Example: Programming, Mathematics, Database Management..."
+        ></textarea>
+
+      </div>
+
+      <div class="button-row">
+
+        <button class="back-btn" onclick="goToStep(3)">
+          ← Back
+        </button>
+
+        <button class="primary-btn" onclick="calculateMatch()">
+          Analyse Match →
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- STEP 5 -->
+    <section class="card hidden" id="step5">
+
+      <div class="step-label">RESULT</div>
+
+      <div class="result-header">
+
+        <div class="result-circle">
+          <span id="score">0%</span>
+        </div>
+
+        <div>
+          <h2 id="resultTitle">Match Result</h2>
+          <p id="resultDescription"></p>
+        </div>
+
+      </div>
+
+      <div class="result-grid">
+
+        <div class="result-box">
+          <span>Programme</span>
+          <strong id="resultCourse"></strong>
+        </div>
+
+        <div class="result-box">
+          <span>Study Level</span>
+          <strong id="resultLevel"></strong>
+        </div>
+
+        <div class="result-box">
+          <span>Interest Score</span>
+          <strong id="interestScore"></strong>
+        </div>
+
+        <div class="result-box">
+          <span>Academic Relevance</span>
+          <strong id="academicScore"></strong>
+        </div>
+
+      </div>
+
+      <div class="result-section">
+
+        <h3>Your interest profile</h3>
+
+        <div id="interestResults"></div>
+
+      </div>
+
+      <div class="notice">
+        ⚠️ This is an educational matching tool. It does not determine
+        admission eligibility or guarantee admission to the University
+        of Innsbruck.
+      </div>
+
+      <button class="primary-btn" onclick="restart()">
+        Start Again
+      </button>
+
+    </section>
+
+  </main>
+
+  <footer>
+    University of Innsbruck • Course Interest Matcher
+  </footer>
+
+</div>
